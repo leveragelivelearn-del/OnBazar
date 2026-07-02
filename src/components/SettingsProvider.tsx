@@ -42,17 +42,17 @@ interface SettingsContextType {
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
-export function SettingsProvider({ 
-  children, 
-  settings 
-}: { 
-  children: React.ReactNode; 
+export function SettingsProvider({
+  children,
+  settings
+}: {
+  children: React.ReactNode;
   settings: SettingsContextType;
 }) {
   const sanitizedSettings = React.useMemo(() => {
     if (!settings) return settings;
     const socialLinks = settings.socialLinks ? { ...settings.socialLinks } : undefined;
-    
+
     if (socialLinks) {
       Object.keys(socialLinks).forEach((platform) => {
         const key = platform as keyof typeof socialLinks;
@@ -74,7 +74,7 @@ export function SettingsProvider({
             } else {
               phone = url.replace(/[^0-9]/g, '');
             }
-            
+
             // Strip query params or non-digit chars
             phone = phone.split('?')[0].replace(/[^0-9]/g, '');
             socialLinks.whatsapp = `https://wa.me/${phone}`;
@@ -87,7 +87,7 @@ export function SettingsProvider({
         }
       });
     }
-    
+
     return {
       ...settings,
       socialLinks,

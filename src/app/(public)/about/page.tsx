@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Leaf, ShieldCheck, Award, Sparkles, HeartHandshake, ArrowRight } from 'lucide-react';
+import { Shirt, ShieldCheck, Award, Sparkles, HeartHandshake, ArrowRight } from 'lucide-react';
 import connectToDatabase from '@/lib/db';
 import GlobalSettings from '@/models/GlobalSettings';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: 'About Us | Rimon Ayurbedic',
-  description: 'Rimon Ayurbedic - The trusted name for 100% pure and natural ayurvedic herbal products. Learn about our mission, vision, and values.',
+  title: 'About Us | Gentsity',
+  description: 'Gentsity - Premium menswear brand in Bangladesh. Explore our high-quality collection of T-shirts, Polo Shirts, Casual & Formal Shirts, and Hoodies designed for modern comfort.',
 };
 
 async function getSettings() {
@@ -16,9 +16,9 @@ async function getSettings() {
     const settings = await GlobalSettings.findOne().lean();
     if (!settings) {
       return {
-        brandName: "Rimon Ayurbedic",
+        brandName: "Gentsity",
         contact: {
-          email: "support@rimonherbal.com",
+          email: "support@Gentsity.com",
           phone: "+8801234567890",
           address: "Dhaka, Bangladesh"
         }
@@ -33,7 +33,7 @@ async function getSettings() {
 
 export default async function AboutPage() {
   const settings = await getSettings();
-  const brandName = settings?.brandName || "Rimon Ayurbedic";
+  const brandName = settings?.brandName || "Gentsity";
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -42,13 +42,13 @@ export default async function AboutPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.1),rgba(255,255,255,0))]" />
         <div className="container mx-auto px-4 text-center relative z-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-4">
-            <Sparkles className="h-3 w-3" /> 100% Natural & Traditional
+            <Sparkles className="h-3 w-3" /> Premium Menswear & Streetwear
           </span>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground mb-6">
             About <span className="text-primary">Us</span>
           </h1>
           <p className="text-muted-foreground text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            Rooted in the ancient wisdom of Ayurvedic medicine and the healing power of nature, <strong className="text-primary">{brandName}</strong> offers you complete solutions for a healthy, vibrant, and pure lifestyle. We believe that nature holds the key to true wellness.
+            Driven by a passion for modern aesthetics and ultimate fabric comfort, <strong className="text-primary">{brandName}</strong> delivers premium quality clothing designed for the contemporary lifestyle. From classic polo shirts to cozy hoodies, we redefine casual sophistication.
           </p>
         </div>
       </section>
@@ -59,15 +59,15 @@ export default async function AboutPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="p-4 space-y-1">
               <p className="text-3xl md:text-4xl font-extrabold text-primary">100%</p>
-              <p className="text-xs md:text-sm text-muted-foreground font-medium">Organic & Pure Ingredients</p>
+              <p className="text-xs md:text-sm text-muted-foreground font-medium">Premium Combed Cotton</p>
             </div>
             <div className="p-4 space-y-1">
               <p className="text-3xl md:text-4xl font-extrabold text-primary">10k+</p>
               <p className="text-xs md:text-sm text-muted-foreground font-medium">Happy Customers</p>
             </div>
             <div className="p-4 space-y-1">
-              <p className="text-3xl md:text-4xl font-extrabold text-primary">0%</p>
-              <p className="text-xs md:text-sm text-muted-foreground font-medium">Harmful Chemicals</p>
+              <p className="text-3xl md:text-4xl font-extrabold text-primary">100%</p>
+              <p className="text-xs md:text-sm text-muted-foreground font-medium">Quality Guaranteed</p>
             </div>
             <div className="p-4 space-y-1">
               <p className="text-3xl md:text-4xl font-extrabold text-primary">24/7</p>
@@ -83,23 +83,23 @@ export default async function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-                Connecting Natural Traditions with Modern Science
+                Connecting Premium Quality Fabrics with Modern Trends
               </h2>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-                For centuries, Ayurveda and natural therapy have helped mankind maintain optimal health. We ensure absolute purity and the highest standards during the creation of every herbal and organic product in our lineup.
+                At Gentsity, we believe that style and comfort should go hand in hand. We curate each piece of apparel—whether it is an everyday t-shirt, a smart polo, a classic shirt, or a cozy hoodie—using top-grade fabric blends that ensure durability, breathability, and a premium feel.
               </p>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-                Our products are sourced from trusted, verified resources and prepared under strict supervision. By avoiding any artificial ingredients, chemical dyes, or preservatives, we ensure our remedies are completely safe and free from side effects.
+                Our materials are ethically sourced and processed under strict quality inspections. By prioritizing advanced stitching techniques, pre-shrunk fabrics, and high-quality dye retention, we ensure you receive long-lasting fashion essentials.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                 <div className="flex gap-4">
                   <div className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                    <Leaf className="h-5 w-5" />
+                    <Shirt className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="font-bold text-sm mb-1">Our Mission</h4>
-                    <p className="text-xs text-muted-foreground">To combine ancient Ayurvedic wisdom with modern hygienic practices to offer wellness solutions for healthy living.</p>
+                    <p className="text-xs text-muted-foreground">To deliver premium, comfortable, and trendy fashion essentials that empower men to look and feel their absolute best.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -108,7 +108,7 @@ export default async function AboutPage() {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm mb-1">Our Vision</h4>
-                    <p className="text-xs text-muted-foreground">To build a chemical-free, disease-free, and healthy society by making herbal and organic therapies accessible to all.</p>
+                    <p className="text-xs text-muted-foreground">To become Bangladesh's leading choice for premium casual and streetwear fashion by setting standard benchmarks for clothing quality and customer satisfaction.</p>
                   </div>
                 </div>
               </div>
@@ -118,16 +118,16 @@ export default async function AboutPage() {
             <div className="relative aspect-square md:aspect-video lg:aspect-square max-w-md mx-auto w-full rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-primary-foreground/30 p-1 shadow-2xl">
               <div className="w-full h-full bg-slate-900 rounded-[22px] overflow-hidden relative flex flex-col justify-end p-8 text-white">
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent z-10" />
-                
+
                 {/* Embedded dynamic design background */}
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.2)_10%,transparent_10.1%)] bg-[length:20px_20px]" />
-                
+
                 <div className="relative z-20 space-y-3">
                   <span className="text-[10px] uppercase tracking-widest font-bold text-primary px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md self-start inline-block">
                     Our Slogan
                   </span>
                   <blockquote className="text-lg md:text-xl font-bold leading-relaxed italic">
-                    "Stay close to nature, keep your family healthy and happy."
+                    "Define your style with ultimate comfort and premium craftsmanship."
                   </blockquote>
                   <p className="text-xs text-slate-300 font-medium">
                     — The {brandName} Family
@@ -145,7 +145,7 @@ export default async function AboutPage() {
           <div className="max-w-2xl mx-auto mb-16 space-y-4">
             <h2 className="text-3xl font-bold tracking-tight">Why Choose Us?</h2>
             <p className="text-muted-foreground text-sm">
-              Discover what makes our herbal formulations completely safe, highly effective, and unique.
+              Discover what makes our menswear collection highly durable, stylish, and comfortable.
             </p>
           </div>
 
@@ -156,17 +156,17 @@ export default async function AboutPage() {
               </div>
               <h3 className="text-xl font-bold">100% Premium Quality</h3>
               <p className="text-muted-foreground text-xs leading-relaxed max-w-[280px]">
-                We maintain rigorous quality controls at every phase, from sourcing raw materials to final packaging.
+                We maintain rigorous quality standards, from choosing top-grade combed yarns to precise stitching.
               </p>
             </div>
 
             <div className="bg-background p-8 rounded-2xl border shadow-sm space-y-4 text-center flex flex-col items-center hover:-translate-y-1 transition-all duration-300">
               <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                <Leaf className="h-6 w-6" />
+                <Shirt className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-bold">Chemical Free</h3>
+              <h3 className="text-xl font-bold">Premium Fabric Blends</h3>
               <p className="text-muted-foreground text-xs leading-relaxed max-w-[280px]">
-                Our formulations contain absolutely no preservatives, chemical additives, colorants, or synthetic fragrances.
+                Our clothing line features high GSM fabrics, pre-shrunk cotton, and highly durable stitching for long-lasting fit.
               </p>
             </div>
 
@@ -174,9 +174,9 @@ export default async function AboutPage() {
               <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                 <Award className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-bold">Trusted & Proven</h3>
+              <h3 className="text-xl font-bold">Trusted Fit & Comfort</h3>
               <p className="text-muted-foreground text-xs leading-relaxed max-w-[280px]">
-                Thousands of satisfied customers and positive testimonials drive our passion and speak for our credibility.
+                Thousands of satisfied fashion-conscious clients across Bangladesh trust Gentsity for their daily wear.
               </p>
             </div>
           </div>
@@ -195,31 +195,22 @@ export default async function AboutPage() {
           </h3>
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
             This state-of-the-art e-commerce storefront is proudly designed, developed, and maintained by Jia Pixel, the{' '}
-            <a 
-              href="https://www.jiapixel.com" 
-              target="_blank" 
+            <a
+              href="https://www.jiapixel.com"
+              target="_blank"
               rel="noopener"
               className="text-primary font-semibold hover:underline transition-all"
             >
               Leading Digital Agency In Bangladesh
             </a>
-            . Our team specializes in engineering high-performance, high-conversion web solutions with flawless user experiences. From crafting custom{' '}
-            <a 
-              href="https://www.jiapixel.com/projects/web-design-for-healthcare-to-build-trust-and-authority" 
-              target="_blank" 
+            . Our team specializes in engineering high-performance, high-conversion web solutions with flawless user experiences. As a premium{' '}
+            <a
+              href="https://www.jiapixel.com/projects/premium-fashion-web-design-agency-for-iconic-brands"
+              target="_blank"
               rel="noopener"
               className="text-primary font-semibold hover:underline transition-all"
             >
-              Web Design for Healthcare
-            </a>{' '}
-            to developing robust systems like{' '}
-            <a 
-              href="https://www.jiapixel.com/projects/hospital-web-design-for-modern-healthcare" 
-              target="_blank" 
-              rel="noopener"
-              className="text-primary font-semibold hover:underline transition-all"
-            >
-              Web Design for Modern Healthcare
+              Fashion Web Design Agency
             </a>
             , we combine beautiful aesthetics with clean, scalable code to empower brands and establish ultimate online authority.
           </p>
@@ -230,10 +221,10 @@ export default async function AboutPage() {
       <section className="py-20 text-center relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10 space-y-6">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight max-w-2xl mx-auto leading-tight">
-            Transform Your Wellness Journey with Pure Nature
+            Upgrade Your Wardrobe with Gentsity Essentials
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto text-sm">
-            Browse our catalog today and choose the perfect wellness solutions for your daily life.
+            Browse our collection today and choose the perfect outfits for your everyday look.
           </p>
           <div className="flex flex-wrap gap-4 justify-center pt-4">
             <Link href="/shop" passHref>

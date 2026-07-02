@@ -202,7 +202,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-50 md:relative w-full bg-background border-b md:border-b-0">
         <div className="container mx-auto px-2 md:px-4">
           {/* Middle Main Row: Search | Logo | Icons */}
-          <div className="flex h-14 md:h-20 items-center justify-between px-1 md:px-6 border-b border-muted/30">
+          <div className="relative flex h-14 md:h-20 items-center justify-between px-1 md:px-6 border-b border-muted/30">
 
             {/* Desktop Search (Left) */}
             <div className="hidden md:flex flex-1 items-center max-w-[280px]">
@@ -246,48 +246,52 @@ export default function Navbar() {
                         return (
                           <React.Fragment key={item.href}>
                             <Link
-                              href={item.href}
-                              className={`block px-4 py-2 rounded-xl transition-all ${isActive
-                                ? 'bg-primary text-white font-bold shadow-lg shadow-primary/20'
-                                : 'hover:text-primary font-medium'
-                                }`}
-                              onClick={() => setOpen(false)}
-                            >
-                              {item.label}
-                            </Link>
-                            {/* Insert Categories Accordion after Home (index 0) */}
-                            {index === 0 && (
-                              <Accordion type="single" collapsible>
-                                <AccordionItem value="cats" className="border-none">
-                                  <AccordionTrigger className="py-2 hover:no-underline uppercase text-[12px] font-bold tracking-[0.2em] text-left">Categories</AccordionTrigger>
-                                  <AccordionContent className="pt-2 pl-4 flex flex-col gap-3">
-                                    {mainCategories.map(cat => (
-                                      <Link
-                                        key={cat._id}
-                                        href={`/shop?category=${cat.slug}`}
-                                        onClick={() => setOpen(false)}
-                                        className="hover:text-primary text-[11px] font-bold uppercase tracking-[0.1em]"
-                                      >
-                                        {cat.name}
-                                      </Link>
-                                    ))}
-                                  </AccordionContent>
-                                </AccordionItem>
-                              </Accordion>
-                            )}
-                          </React.Fragment>
-                        );
-                      })}
-                    </div>
-                  </nav>
-                </SheetContent>
-              </Sheet>
-            </div>
+                                href={item.href}
+                                className={`block px-4 py-2 rounded-xl transition-all ${isActive
+                                  ? 'bg-primary text-white font-bold shadow-lg shadow-primary/20'
+                                  : 'hover:text-primary font-medium'
+                                  }`}
+                                onClick={() => setOpen(false)}
+                              >
+                                {item.label}
+                              </Link>
+                              {/* Insert Categories Accordion after Home (index 0) */}
+                              {index === 0 && (
+                                <Accordion type="single" collapsible>
+                                  <AccordionItem value="cats" className="border-none">
+                                    <AccordionTrigger className="py-2 hover:no-underline uppercase text-[12px] font-bold tracking-[0.2em] text-left">Categories</AccordionTrigger>
+                                    <AccordionContent className="pt-2 pl-4 flex flex-col gap-3">
+                                      {mainCategories.map(cat => (
+                                        <Link
+                                          key={cat._id}
+                                          href={`/shop?category=${cat.slug}`}
+                                          onClick={() => setOpen(false)}
+                                          className="hover:text-primary text-[11px] font-bold uppercase tracking-[0.1em]"
+                                        >
+                                          {cat.name}
+                                        </Link>
+                                      ))}
+                                    </AccordionContent>
+                                  </AccordionItem>
+                                </Accordion>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    </nav>
+                  </SheetContent>
+                </Sheet>
+              </div>
 
-            {/* Logo (Centered in desktop, Left-ish in mobile) */}
-            <div className="flex items-center justify-center flex-1 md:flex-initial">
-              <Logo textClassName="text-lg md:text-2xl whitespace-nowrap" />
-            </div>
+              {/* Logo (Centered in mobile, static in desktop) */}
+              <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center justify-center md:flex-initial">
+                <Logo 
+                  textClassName="text-lg md:text-2xl whitespace-nowrap" 
+                  imageClassName="md:size-12"
+                  sizes="(max-width: 768px) 24px, 48px"
+                />
+              </div>
 
             {/* Icons/Action Row (Right) */}
             <div className="flex items-center justify-end gap-1 flex-1 max-w-[320px]">

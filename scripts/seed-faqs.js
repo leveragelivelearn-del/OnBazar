@@ -15,7 +15,7 @@ if (fs.existsSync(envPath)) {
 }
 
 if (!mongodbUri) {
-  mongodbUri = 'mongodb+srv://RimonAyurbedic:xI2QuBaFZsYQ5vRD@cluster0.e5n1hnl.mongodb.net/RimonAyurbedic';
+  mongodbUri = 'mongodb+srv://onbazar:xI2QuBaFZsYQ5vRD@cluster0.e5n1hnl.mongodb.net/onbazar';
 }
 
 console.log('Connecting to MongoDB...');
@@ -34,32 +34,32 @@ const FAQ = mongoose.models.FAQ || mongoose.model('FAQ', FAQSchema);
 
 const faqs = [
   {
-    question: 'Are your Ayurvedic medicines 100% natural and safe?',
-    answer: 'Yes, all our Ayurvedic products and herbal remedies are sourced from certified manufacturers, prepared using 100% natural ingredients, and free from harmful chemicals. However, we recommend consulting a physician for specific health conditions.',
+    question: 'What is the warranty policy for electronics and gadgets purchased on OnBazar?',
+    answer: 'All electronic devices and smart gadgets come with a manufacturer warranty ranging from 6 months to 2 years, depending on the brand. The warranty details are listed on each product details page.',
     order: 1,
     isActive: true,
   },
   {
-    question: 'Do I need a prescription to buy medicines from Rimon Ayurbedic?',
-    answer: 'Most of our natural supplements, general wellness tonics, and herbal products do not require a prescription. However, for specialized classical Ayurvedic formulations, we suggest consulting a registered Ayurvedic practitioner.',
+    question: 'Can I exchange the size of a fashion product if it does not fit?',
+    answer: 'Yes, we offer a hassle-free size exchange within 7 days of delivery. The item must be unused, with all original tags intact and in its original packaging. Contact our support team to initiate an exchange.',
     order: 2,
     isActive: true,
   },
   {
-    question: 'How should I store the herbal products and liquid tonics?',
-    answer: 'We recommend storing all Ayurvedic medicines, tablets, and liquid arishtas in a cool, dry place away from direct sunlight. Always keep the container tightly closed after use.',
+    question: 'What are the delivery times and charges for nationwide shipping?',
+    answer: 'We deliver all over Bangladesh. Inside Dhaka, delivery takes 24-48 hours (Charge: ৳60), and outside Dhaka, it takes 3-5 business days (Charge: ৳120). Enjoy free shipping on orders above ৳2,000.',
     order: 3,
     isActive: true,
   },
   {
-    question: 'Do you deliver all over Bangladesh, and what are the charges?',
-    answer: 'Yes, we deliver nationwide. Inside Dhaka, delivery takes 24 to 48 hours, and outside Dhaka, it takes 3 to 5 business days. Delivery charges are ৳60 inside Dhaka and ৳120 outside Dhaka, with free delivery on orders above ৳1000.',
+    question: 'Are the electronics and fashion items sold on OnBazar authentic?',
+    answer: 'Absolutely! We guarantee 100% authenticity for all our products. We source directly from authorized distributors and official brand stores to ensure you receive genuine electronic devices and apparel.',
     order: 4,
     isActive: true,
   },
   {
-    question: 'What is your return policy for Ayurvedic medicines?',
-    answer: 'We offer a 7-day easy return policy for all sealed and unused products in their original packaging. For safety and hygiene reasons, opened or used medicines and liquid tonics cannot be returned.',
+    question: 'What payment methods do you support?',
+    answer: 'We support Cash on Delivery (COD) nationwide. We also accept online payments via bKash, Nagad, Rocket, Visa, Mastercard, and other major credit/debit cards through our secure payment gateway.',
     order: 5,
     isActive: true,
   }
@@ -71,7 +71,7 @@ async function seed() {
       await mongoose.connect(mongodbUri);
     } catch (connErr) {
       console.log('SRV connection failed, trying direct connection fallback...');
-      const directUri = 'mongodb://RimonAyurbedic:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/RimonAyurbedic?ssl=true&authSource=admin';
+      const directUri = 'mongodb://onbazar:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/onbazar?ssl=true&authSource=admin';
       await mongoose.connect(directUri);
     }
     console.log('Connected to MongoDB successfully.');
@@ -84,7 +84,7 @@ async function seed() {
     const insertResult = await FAQ.insertMany(faqs);
     console.log(`Seeded ${insertResult.length} FAQs successfully:`);
     insertResult.forEach((f, i) => {
-      console.log(`[FAQ ${i+1}] Question: "${f.question}"`);
+      console.log(`[FAQ ${i + 1}] Question: "${f.question}"`);
     });
 
   } catch (error) {

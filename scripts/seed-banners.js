@@ -16,7 +16,7 @@ if (fs.existsSync(envPath)) {
 
 if (!mongodbUri) {
   // Fallback if env file doesn't parse correctly
-  mongodbUri = 'mongodb+srv://rimonayurbedic:S4Epscw0SOkd5ZtG@cluster0.e5n1hnl.mongodb.net/rimonayurbedic';
+  mongodbUri = 'mongodb+srv://onbazar:S4Epscw0SOkd5ZtG@cluster0.e5n1hnl.mongodb.net/onbazar';
 }
 
 console.log('Connecting to MongoDB...');
@@ -40,57 +40,57 @@ const Banner = mongoose.models.Banner || mongoose.model('Banner', BannerSchema);
 
 const banners = [
   {
-    title: 'Pure Ayurvedic Wellness',
-    image: '/assets/images/Banner/Pure Ayurvedic Wellness.webp',
-    link: 'https://www.rimonherbal.com/shop',
-    primaryBtnText: 'Shop',
-    primaryBtnLink: 'https://www.rimonherbal.com/shop',
-    secondaryBtnText: 'Contact',
-    secondaryBtnLink: 'https://wa.me/8801813606924',
+    title: 'Next-Gen Audio Experience',
+    image: '/assets/images/Banner/Next-Gen Audio Experience.webp',
+    link: '/shop?category=audio',
+    primaryBtnText: 'Shop Now',
+    primaryBtnLink: '/shop?category=audio',
+    secondaryBtnText: 'View Details',
+    secondaryBtnLink: '/shop',
     order: 1,
     isActive: true,
   },
   {
-    title: 'Revitalizing Hair Care',
-    image: '/assets/images/Banner/Revitalizing Hair Care.webp',
-    link: 'https://www.rimonherbal.com/shop',
-    primaryBtnText: 'Shop',
-    primaryBtnLink: 'https://www.rimonherbal.com/shop',
-    secondaryBtnText: 'Contact',
-    secondaryBtnLink: 'https://wa.me/8801813606924',
+    title: 'Smart Tech & Smarter Living',
+    image: '/assets/images/Banner/Smart Tech Smarter Living.webp',
+    link: '/shop?category=electronics',
+    primaryBtnText: 'Explore Tech',
+    primaryBtnLink: '/shop?category=electronics',
+    secondaryBtnText: 'All Gadgets',
+    secondaryBtnLink: '/shop',
     order: 2,
     isActive: true,
   },
   {
-    title: 'Radiant Glowing Skin',
-    image: '/assets/images/Banner/Radiant Glowing Skin.webp',
-    link: 'https://www.rimonherbal.com/shop',
-    primaryBtnText: 'Shop',
-    primaryBtnLink: 'https://www.rimonherbal.com/shop',
-    secondaryBtnText: 'Contact',
-    secondaryBtnLink: 'https://wa.me/8801813606924',
+    title: 'Urban Fashion Collection',
+    image: '/assets/images/Banner/Urban Fashion Collection.webp',
+    link: '/shop?category=fashion',
+    primaryBtnText: 'Browse Collection',
+    primaryBtnLink: '/shop?category=fashion',
+    secondaryBtnText: 'New Arrivals',
+    secondaryBtnLink: '/shop',
     order: 3,
     isActive: true,
   },
   {
-    title: 'Ultimate Immunity Boost',
-    image: '/assets/images/Banner/Ultimate Immunity Boost.webp',
-    link: 'https://www.rimonherbal.com/shop',
-    primaryBtnText: 'Shop',
-    primaryBtnLink: 'https://www.rimonherbal.com/shop',
-    secondaryBtnText: 'Contact',
-    secondaryBtnLink: 'https://wa.me/8801813606924',
+    title: 'Premium Wearables & Accessories',
+    image: '/assets/images/Banner/Premium Wearables & Accessories.webp',
+    link: '/shop?category=accessories',
+    primaryBtnText: 'Shop Wearables',
+    primaryBtnLink: '/shop?category=accessories',
+    secondaryBtnText: 'All Products',
+    secondaryBtnLink: '/shop',
     order: 4,
     isActive: true,
   },
   {
-    title: 'Organic Herbal Teas',
-    image: '/assets/images/Banner/Organic Herbal Teas.webp',
-    link: 'https://www.rimonherbal.com/shop',
-    primaryBtnText: 'Shop',
-    primaryBtnLink: 'https://www.rimonherbal.com/shop',
-    secondaryBtnText: 'Contact',
-    secondaryBtnLink: 'https://wa.me/8801813606924',
+    title: 'Step Into Style & Innovation',
+    image: '/assets/images/Banner/Step Into Style & Innovation.webp',
+    link: '/shop?category=footwear',
+    primaryBtnText: 'Shop Footwear',
+    primaryBtnLink: '/shop?category=footwear',
+    secondaryBtnText: 'Trendy Wear',
+    secondaryBtnLink: '/shop',
     order: 5,
     isActive: true,
   }
@@ -102,7 +102,7 @@ async function seed() {
       await mongoose.connect(mongodbUri);
     } catch (connErr) {
       console.log('SRV connection failed, trying direct connection fallback...');
-      const directUri = 'mongodb://RimonAyurbedic:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/RimonAyurbedic?ssl=true&authSource=admin';
+      const directUri = 'mongodb://onbazar:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/onbazar?ssl=true&authSource=admin';
       await mongoose.connect(directUri);
     }
     console.log('Connected to MongoDB successfully.');

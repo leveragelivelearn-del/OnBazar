@@ -16,7 +16,7 @@ if (fs.existsSync(envPath)) {
 
 if (!mongodbUri) {
   // Fallback if env file doesn't parse correctly
-  mongodbUri = 'mongodb+srv://RimonAyurbedic:xI2QuBaFZsYQ5vRD@cluster0.e5n1hnl.mongodb.net/RimonAyurbedic';
+  mongodbUri = 'mongodb+srv://onbazar:xI2QuBaFZsYQ5vRD@cluster0.e5n1hnl.mongodb.net/onbazar';
 }
 
 console.log('Connecting to MongoDB...');
@@ -36,33 +36,33 @@ const Category = mongoose.models.Category || mongoose.model('Category', Category
 
 const categories = [
   {
-    name: 'Ayurvedic Medicine & Remedies',
-    slug: 'ayurvedic-medicine-remedies',
-    image: '/assets/images/cagetory/Ayurvedic Medicine & Remedies.webp',
+    name: 'Smartphones & Tablets',
+    slug: 'smartphones-tablets',
+    image: '/assets/images/cagetory/Smartphones & Tablets.webp',
     isActive: true,
   },
   {
-    name: 'Herbal Hair & Scalp Care',
-    slug: 'herbal-hair-scalp-care',
-    image: '/assets/images/cagetory/Herbal Hair & Scalp Care.webp',
+    name: 'Smart Wearables',
+    slug: 'smart-wearables',
+    image: '/assets/images/cagetory/Smart Wearables.webp',
     isActive: true,
   },
   {
-    name: 'Organic Skin & Beauty',
-    slug: 'organic-skin-beauty',
-    image: '/assets/images/cagetory/Organic Skin & Beauty.webp',
+    name: 'Audio & Sound',
+    slug: 'audio-sound',
+    image: '/assets/images/cagetory/Audio & Sound.webp',
     isActive: true,
   },
   {
-    name: 'Wellness & Dietary Supplements',
-    slug: 'wellness-dietary-supplements',
-    image: '/assets/images/cagetory/Wellness & Dietary Supplements.webp',
+    name: 'Trendy Fashion Wear',
+    slug: 'trendy-fashion-wear',
+    image: '/assets/images/cagetory/Trendy Fashion Wear.webp',
     isActive: true,
   },
   {
-    name: 'Organic Herbs & Teas',
-    slug: 'organic-herbs-teas',
-    image: '/assets/images/cagetory/Organic Herbs & Teas.webp',
+    name: 'Fashion Accessories',
+    slug: 'fashion-accessories',
+    image: '/assets/images/cagetory/Fashion Accessories.webp',
     isActive: true,
   }
 ];
@@ -73,7 +73,7 @@ async function seed() {
       await mongoose.connect(mongodbUri);
     } catch (connErr) {
       console.log('SRV connection failed, trying direct connection fallback...');
-      const directUri = 'mongodb://RimonAyurbedic:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/RimonAyurbedic?ssl=true&authSource=admin';
+      const directUri = 'mongodb://onbazar:xI2QuBaFZsYQ5vRD@ac-jrowhop-shard-00-00.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-01.e5n1hnl.mongodb.net:27017,ac-jrowhop-shard-00-02.e5n1hnl.mongodb.net:27017/onbazar?ssl=true&authSource=admin';
       await mongoose.connect(directUri);
     }
     console.log('Connected to MongoDB successfully.');
@@ -86,7 +86,7 @@ async function seed() {
     const insertResult = await Category.insertMany(categories);
     console.log(`Seeded ${insertResult.length} categories successfully:`);
     insertResult.forEach((c, i) => {
-      console.log(`[Category ${i+1}] Name: "${c.name}", Slug: "${c.slug}", Image: "${c.image}"`);
+      console.log(`[Category ${i + 1}] Name: "${c.name}", Slug: "${c.slug}", Image: "${c.image}"`);
     });
 
   } catch (error) {
